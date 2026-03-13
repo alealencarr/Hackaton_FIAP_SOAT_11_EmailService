@@ -17,6 +17,10 @@ public class SmtpEmailSenderTests
         // Arrange
         var config = new Mock<IConfiguration>();
         config.Setup(x => x["Email:Enabled"]).Returns("false");
+        config.Setup(x => x["Email:FromEmail"]).Returns("noreply@test.com");
+        config.Setup(x => x["Email:SmtpHost"]).Returns("smtp.gmail.com");
+        config.Setup(x => x["Email:SmtpPort"]).Returns("587");
+        config.Setup(x => x["Email:SmtpUser"]).Returns("noreply123@test.com"); 
         var logger = new Mock<ILogger<SmtpEmailSender>>();
         var sender = new SmtpEmailSender(config.Object, logger.Object);
 

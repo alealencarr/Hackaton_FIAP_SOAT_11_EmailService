@@ -18,7 +18,12 @@ public class SmtpEmailSender : IEmailSender
 
     public async Task SendEmailAsync(string to, string subject, string body, bool isHtml = true)
     {
-        
+        if (_config["Email:Enabled"]?.ToLower() != "true")
+        {
+            _logger.LogInformation("Email disabled, skipping send.");
+            return; // ?? aqui você não chama o SmtpClient
+        }
+
         using var client = new SmtpClient(_config["Email:SmtpHost"], int.Parse(_config["Email:SmtpPort"] ?? "587"));
         client.Credentials = new NetworkCredential(_config["Email:SmtpUser"], _config["Email:SmtpPassword"]);
         client.EnableSsl = true;
