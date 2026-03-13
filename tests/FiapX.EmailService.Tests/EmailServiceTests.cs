@@ -4,6 +4,8 @@ using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Moq;
+using System.Threading.Tasks;
+using Xunit;
 
 namespace FiapX.EmailService.Tests;
 
